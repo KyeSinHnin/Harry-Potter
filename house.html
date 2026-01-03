@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">House Page</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_back" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+        
+        .house-gradient {
+            transition: background 0.5s ease;
+        }
+        
+        .parchment {
+            background: linear-gradient(45deg, #f4e4bc 0%, #f9f1d4 50%, #f4e4bc 100%);
+            box-shadow: inset 0 0 20px rgba(139, 69, 19, 0.1);
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .sparkle {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sparkle::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 215, 0, 0.3) 50%, transparent 70%);
+            animation: sparkle 3s linear infinite;
+        }
+        
+        @keyframes sparkle {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        .magic-button{
+            padding: 10px;
+            font-size: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-width: 50px;
+        }
+        .magic-button:hover{
+            box-shadow: 0 0 20px white;
+            border: none;
+            padding: 10px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cinzel', serif;
+        }
+        
+    </style>
+
+</head>
+<body class="bg-gray-900 text-white font-serif">
+    <!-- Header -->
+    <header id="header" class="house-gradient py-8 relative overflow-hidden">
+        <div class="backToHome">
+            <a href="index.php" class="magic-button"><span class="material-symbols-outlined">arrow_back</span></a>
+        </div>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="floating mb-6">
+                <div id="house-symbol" class="w-48 h-24 mx-auto mb-4">
+                    <img src="" alt="" id="house-symbol-img" class="h-full object-contain mx-auto">
+                </div>
+            </div>
+            <h1 id="house-name" class="text-5xl md:text-7xl font-bold mb-4 sparkle" style="font-family: 'Cinzel', serif;"></h1>
+            <p id="house-motto" class="text-xl md:text-2xl font-light italic"></p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12">
+        <!-- House Values Section -->
+        <section class="mb-16 fade-in">
+            <div class="parchment rounded-lg p-8 md:p-12 text-gray-800">
+                <h2 class="text-4xl font-bold mb-8 text-center" style="font-family: 'Cinzel', serif;" id="values-title">House Values & Traits</h2>
+                <div id="values-grid" class="grid md:grid-cols-2 gap-8"></div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section class="mb-16 fade-in">
+            <h2 class="text-4xl font-bold mb-8 text-center text-white-400" style="font-family: 'Cinzel', serif;">House History</h2>
+            <div id="history-section" class="bg-gray-800 rounded-lg p-8 md:p-12 border-2">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 id="founder-title" class="text-2xl font-bold mb-4"></h3>
+                        <div id="history-content"></div>
+                        <div id="sorting-hat-quote" class="p-4 rounded-lg mt-4"></div>
+                    </div>
+                    <div class="text-center">
+                        <div class="mx-auto floating rounded w-1/2" >
+                            <img src="" alt="" id="founder-image" class="h-full w-full rounded-lg shadow-lg">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notable Members -->
+        <section class="mb-16 fade-in">
+            <h2 class="text-4xl font-bold mb-8 text-center text-white-400" style="font-family: 'Cinzel', serif;">Notable Members</h2>
+            <div id="notable-members" class="grid md:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- House Information -->
+        <section class="fade-in">
+            <div class="parchment rounded-lg p-8 md:p-12 text-gray-800">
+                <h2 class="text-4xl font-bold mb-8 text-center" style="font-family: 'Cinzel', serif;" id="details-title">House Details</h2>
+                <div id="house-details" class="grid md:grid-cols-2 gap-8"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer" class="house-gradient py-8 mt-16">
+        <div class="container mx-auto px-6 text-center">
+            <p id="footer-quote" class="text-lg mb-2"></p>
+            <p id="footer-author" class="text-sm opacity-75"></p>
+            <div class="mt-6">
+                <div class="inline-flex items-center space-x-2 bg-black bg-opacity-30 px-4 py-2 rounded-full">
+                    <span class="text-2xl">🏰</span>
+                    <span class="font-semibold">Hogwarts School of Witchcraft and Wizardry</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // HOUSE DATA - Replace this object to change houses
+        const houseData = {
+            gryffindor:{
+                name: "GRYFFINDOR",
+                motto: "Where dwell the brave at heart",
+                colors: {
+                    primary: "#740001",
+                    secondary: "#ae0001", 
+                    accent: "#eeba30",
+                    accent2: "#d3a625"
+                },
+                gradient: "linear-gradient(135deg, #740001 0%, #ae0001 25%, #eeba30 50%, #d3a625 75%, #740001 100%)",
+                borderColor: "border-red-600",
+                textColor: "text-red-800",
+                houseTextColor: "text-red-700",
+                mottoTextColor: "text-white-600",
+                accentTextColor: "text-yellow-400",
+                
+
+                symbol: 'https://vectorseek.com/wp-content/uploads/2023/09/Gryffindor-Logo-Vector.svg-.png',
+                values: [
+                    {
+                        icon: "⚔️",
+                        name: "Courage",
+                        description: "The willingness to face danger, difficulty, or pain without being overcome by fear.",
+                        bgColor: "bg-red-600"
+                    },
+                    {
+                        icon: "🦁",
+                        name: "Bravery", 
+                        description: "Ready to face and endure danger or pain, showing courage in the face of adversity.",
+                        bgColor: "bg-red-600"
+                    },
+                    {
+                        icon: "💪",
+                        name: "Determination",
+                        description: "Firmness of purpose and unwavering resolve to achieve one's goals.",
+                        bgColor: "bg-yellow-500"
+                    },
+                    {
+                        icon: "🏆",
+                        name: "Chivalry",
+                        description: "The combination of qualities expected of an ideal knight: courage, honor, courtesy, and justice.",
+                        bgColor: "bg-yellow-500"
+                    }
+                ],
+                
+                founder: {
+                    name: "Godric Gryffindor",
+                    title: "Founded by Godric Gryffindor",
+                    history: [
+                        "One of the four founders of Hogwarts School of Witchcraft and Wizardry, Godric Gryffindor was known for his skill in battle and his noble character. He believed that any child showing magical ability should be allowed to attend Hogwarts.",
+                        "Gryffindor's most prized possession was his sword, made of goblin-wrought silver and inlaid with rubies. The sword would later become legendary, appearing to help worthy Gryffindors in their time of greatest need."
+                    ],
+                    image: "https://i.pinimg.com/736x/0f/b8/7d/0fb87d3c27dbc3b8fc839cf942dcaf34.jpg",
+                },
+                
+                sortingHatQuote: {
+                    text: "You might belong in Gryffindor, where dwell the brave at heart. Their daring, nerve, and chivalry set Gryffindors apart.",
+                    author: "The Sorting Hat",
+                    bgColor: "bg-red-900"
+                },
+                
+                notableMembers: [
+                    {
+                        name: "Harry Potter",
+                        title: "The Boy Who Lived",
+                        image: "https://i.pinimg.com/736x/c7/40/e1/c740e1c5e7419ecfb46fd768d02e551a.jpg",
+                        description: "Defeated the Dark Lord Voldemort and exemplified the courage and determination that defines Gryffindor house.",
+                        link:"character.html?name=Harry",
+                    },
+                    {
+                        name: "Hermione Granger", 
+                        title: "Brightest Witch of Her Age",
+                        image: "https://i.pinimg.com/736x/85/9c/6b/859c6b35dca4dab5e994780b4d9b825b.jpg",
+                        description: "Proved that intelligence and bravery go hand in hand, fighting for justice and equality in the wizarding world.",
+                        link: "character.html?name=Hermione",
+                    },
+                    {
+                        name: "Ron Weasley",
+                        title: "Loyal Friend and Strategist",
+                        image: "https://i.pinimg.com/736x/b1/ee/75/b1ee752c144079076868442668802c39.jpg",
+                        description: "Stood by Harry and Hermione through every challenge, showing unwavering loyalty, courage, and quick thinking in the face of danger.",
+                        link: "character.html?name=Ron",
+                    },
+                    {
+                        name: "Albus Dumbledore",
+                        title: "Greatest Wizard of All Time", 
+                        image: "https://i.pinimg.com/1200x/77/80/6a/77806a398f78eb03443b349fe8b9e82e.jpg",
+                        description: "Headmaster of Hogwarts who led the fight against dark forces with wisdom, courage, and unwavering moral conviction.",
+                        link: "character.html?name=Dumbledore",
+                    }
+                ],
+                borderColor: "border-red-600",
+                textColor: "text-red-800",
+                accentTextColor: "text-yellow-400",
+                gradient: "linear-gradient(135deg, #740001 0%, #ae0001 25%, #eeba30 50%, #d3a625 75%, #740001 100%)",
+                
+                details: {
+                    "House Colors": `<div class="flex space-x-2"><div class="w-6 h-6 bg-red-600 rounded border"></div><div class="w-6 h-6 bg-yellow-500 rounded border"></div></div>`,
+                    "House Animal": "Lion 🦁",
+                    "House Element": "Fire 🔥", 
+                    "House Ghost": "Nearly Headless Nick",
+                    "Common Room": "Gryffindor Tower",
+                    "Head of House": "Professor McGonagall",
+                    "Password": '<span class="italic text-red-600">"Caput Draconis"</span>',
+                    "Quidditch Cup Wins": "Multiple Championships"
+                },
+                
+                footerQuote: {
+                    text: "It is our choices that show what we truly are, far more than our abilities.",
+                    author: "Albus Dumbledore"
+                }
+            },
+            slytherin:{
+                name: "SLYTHERIN",
+                motto: "Those cunning folk use any means",
+                colors: {
+                    primary: "#1a472a",
+                    secondary: "#2a623d",
+                    accent: "#5d5d5d",
+                    accent2: "#aaaaaa"
+                },
+                gradient: "linear-gradient(135deg, #1a472a 0%, #2a623d 25%, #5d5d5d 50%, #aaaaaa 75%, #1a472a 100%)",
+                borderColor: "border-green-600",
+                textColor: "text-green-800",
+                accentTextColor: "text-green-400",
+                
+                symbol: "https://upload.wikimedia.org/wikipedia/commons/3/34/Slytherin.png",
+                values: [
+                    {
+                        icon: "⚔️",
+                        name: "Courage",
+                        description: "The boldness to take risks and make daring moves in pursuit of power and success.",
+                        bgColor: "bg-green-600"
+                    },
+                    {
+                        icon: "🦁",
+                        name: "Bravery", 
+                        description: "The strength to stand firm and defend one’s ambitions, even against overwhelming odds.",
+                        bgColor: "bg-green-600"
+                    },
+                    {
+                        icon: "💪",
+                        name: "Determination",
+                        description: "An unyielding drive to achieve greatness, no matter the obstacles or sacrifices required.",
+                        bgColor: "bg-slate-500"
+                    },
+                    {
+                        icon: "🏆",
+                        name: "Chivalry",
+                        description: "A strategic sense of honor, loyalty, and cunning used to secure influence and victory.",
+                        bgColor: "bg-slate-500"
+                    }
+                ],
+                
+                founder: {
+                    name: "Salazar Slytherin",
+                    title: "Founded by Salazar Slytherin",
+                    history: [
+                        "One of the four founders of Hogwarts School of Witchcraft and Wizardry, Salazar Slytherin was renowned for his ambition, cunning, and mastery of the Dark Arts. He valued resourcefulness and believed only pure-blood witches and wizards should be admitted to Hogwarts.",
+                        "Slytherin left behind the Chamber of Secrets, hidden deep within the school, where he placed a monster to purge those he deemed unworthy. His legacy lived on through his descendants and the enduring influence of his ideals."
+                    ],
+                    image: "https://i.pinimg.com/1200x/6c/c1/b7/6cc1b7a2dc1bb15d81125e98310b188d.jpg",
+                },
+                sortingHatQuote: {
+                    text: "Or perhaps in Slytherin, you'll make your real friends. Those cunning folk use any means to achieve their ends. With ambition burning bright and resourcefulness your guide, in Slytherin you’ll find the strength to turn the tide.",
+                    author: "The Sorting Hat",
+                    bgColor: "bg-green-900"
+                },
+                
+                notableMembers: [
+                    {
+                        name: "Severus Snape",
+                        title: "Master of Potions and Double Agent",
+                        image: "https://i.pinimg.com/736x/5a/aa/ac/5aaaac41faa00bf3f09ad18805d433e0.jpg",
+                        description: "A complex and skilled wizard who walked the line between light and dark, ultimately sacrificing everything out of love and loyalty.",
+                        link: "character.html?name=Snape",                        
+                    },
+                    {
+                        name: "Draco Malfoy",
+                        title: "Heir of the Malfoy Family",
+                        image: "https://i.pinimg.com/736x/d6/83/a9/d683a9dfb20b8d2137170866e26d1a23.jpg",
+                        description: "Known for his ambition and pride in his pure-blood heritage, Draco grew to learn the value of choice, loyalty, and redemption.",
+                        link: "character.html?name=Draco",
+                    },
+                    {
+                        name: "Tom Riddle",
+                        title: "The Dark Lord Voldemort",
+                        image: "https://i.pinimg.com/736x/87/e4/50/87e4505a1de32ff4d0312c3b2c4ce137.jpg",
+                        description: "Perhaps the most infamous Slytherin, he became the Dark Lord, feared across the wizarding world for his immense power and ambition.",
+                        link:"character.html?name=TomRiddle",
+                    },
+                    {
+                        name: "Horace Slughorn",
+                        title: "The Slug Club Founder",
+                        image: "https://i.pinimg.com/736x/df/9c/85/df9c85f7b20fab95387188d2d24b0eaa.jpg",
+                        description: "A talented Potions Master who valued connections and influence, he nurtured talented students and contributed greatly to Hogwarts.",
+                        link:"character.html?name=Slughorn",
+                    }
+                ],
+                borderColor: "border-green-600",
+                textColor: "text-green-800",
+                accentTextColor: "text-green-400",
+                gradient: "linear-gradient(135deg, #1a472a 0%, #2a623d 25%, #5d5d5d 50%, #aaaaaa 75%, #1a472a 100%)",
+                
+                details: {
+                    "House Colors": ` <div class="flex space-x-2"><div class="w-6 h-6 bg-green-600 rounded border"></div><div class="w-6 h-6 bg-slate-500 rounded border"></div></div>`,
+                    "House Animal": "Serpent 🐍",
+                    "House Element": "Water 💧", 
+                    "House Ghost": "The Bloody Baron",
+                    "Common Room": "Slytherin Dungeon",
+                    "Head of House": "Professor Severus Snape",
+                    "Password": '<span class="italic text-green-600">"Pure-blood"</span>',
+                    "Quidditch Cup Wins": "Numerous Victories"
+                },
+                footerQuote: {
+                    text: "Greatness inspires envy, envy engenders spite, and spite spawns lies.",
+                    author: "Tom Riddle (Lord Voldemort)"
+                }
+            },
+            hufflepuff:{
+                name: "HUFFLEPUFF",
+                motto: "Those patient Hufflepuffs are true and unafraid of toil",
+                colors: {
+                    primary: "#ecb939",
+                    secondary: "#f0c75e",
+                    accent: "#372e29",
+                    accent2: "#1c1c1c"
+                    },
+                gradient: "linear-gradient(135deg, #ecb939 0%, #f0c75e 25%, #372e29 50%, #1c1c1c 75%, #ecb939 100%)",
+                borderColor: "border-yellow-600",
+                textColor: "text-yellow-800",
+                houseTextColor: "text-yellow-700",
+                mottoTextColor: "text-black",
+                accentTextColor: "text-yellow-400",             
+    
+                symbol: 'https://contentful.harrypotter.com/usf1vwtuqyxm/6sANCCupOlmaeD1XcWhaD/b5250d0f73e04bc8679d3c9f1b36f85e/hufflepuff-logo-small-transparent.png',
+                values: [
+                    {
+                        icon: "🦡",
+                        name: "Loyalty",
+                        description: "Unwavering faithfulness to friends, family, and housemates.",
+                        bgColor: "bg-yellow-600"
+                    },
+                    {
+                        icon: "🌱",
+                        name: "Hard Work", 
+                        description: "Dedication and persistence in every task, no matter how big or small.",
+                        bgColor: "bg-green-600"
+                    },
+                    {
+                        icon: "🤝",
+                        name: "Fairness",
+                        description: "Treating everyone equally and justly, without prejudice or bias.",
+                        bgColor: "bg-yellow-500"
+                    },
+                    {
+                        icon: "⏳",
+                        name: "Patience",
+                        description: "The ability to endure challenges calmly and with resilience.",
+                        bgColor: "bg-brown-600"
+                    }
+                ],
+                
+                founder: {
+                    name: "Helga Hufflepuff",
+                    title: "Founded by Helga Hufflepuff",
+                    history: [
+                        "Helga Hufflepuff valued loyalty, patience, and fair play above all else. She accepted students others might have overlooked, teaching that hard work and dedication were just as important as talent.",
+                        "She was skilled at food-related charms, many of which still enrich the Hogwarts feasts today."
+                        ],
+                    image: "https://static.wikia.nocookie.net/hogwarts-life/images/8/8c/PR_007_001-e1313269883743.jpg",
+                    },
+        
+                sortingHatQuote: {
+                    text: "You might belong in Hufflepuff, where they are just and loyal. Those patient Hufflepuffs are true and unafraid of toil.",
+                    author: "The Sorting Hat",
+                    bgColor: "bg-yellow-900"
+                },
+                
+                notableMembers: [
+                    {
+                        name: "Cedric Diggory",
+                        title: "Triwizard Champion",
+                        image: "https://64.media.tumblr.com/1da29796115e9aa4b3e2fce1870ec1c2/9c9abd71d8cfc743-c6/s640x960/fac737bf280fc8a0972f4366e050408d29506d64.jpg",
+                        description: "Known for his fairness, loyalty, and bravery, Cedric represented the true Hufflepuff spirit.",
+                        link:"character.html?name=Cedric",
+                    },
+                    {
+                        name: "Nymphadora Tonks", 
+                        title: "Auror and Metamorphmagus",
+                        image: "https://i.pinimg.com/236x/34/e2/85/34e285b8dd2485b130f49ad98bdc73b1.jpg",
+                        description: "A loyal and courageous Auror who fought in the Order of the Phoenix.",
+                        link:"character.html?name=Nymphadora",
+                    },
+                    {
+                        name: "Newt Scamander",
+                        title: "Magizoologist and Author",
+                        image: "https://cdn.shopify.com/s/files/1/0336/0646/7715/files/tumblr_pgs6vh7uAm1qirla5_1280_480x480.jpg?v=1612519001.jpg",
+                        description: "Famous for his book 'Fantastic Beasts and Where to Find Them', Newt embodied compassion and dedication.",
+                        link: "character.html?name=Newt",
+                    },
+                    {
+                        name: "Susan Bones",
+                        title: "Hufflepuff Student",
+                        image: "https://i.pinimg.com/1200x/69/66/43/696643f04cf67a0c560330e8312dc645.jpg",
+                        description: "A kind-hearted and loyal member of Hufflepuff, Susan Bones valued fairness and friendship during her time at Hogwarts.",
+                        link: "character.html?name=Susan",
+                    },
+                ],
+                borderColor: "border-yellow-500",
+                textColor: "text-yellow-700",
+                accentTextColor: "text-yellow-400",
+                gradient: "linear-gradient(135deg, #ecb939 0%, #f0c75e 25%, #fffac8 50%, #f0c75e 75%, #ecb939 100%)",
+                
+                details: {
+                    "House Colors": `<div class="flex space-x-2"><div class="w-6 h-6 bg-yellow-500 rounded border"></div><div class="w-6 h-6 bg-black rounded border"></div></div>`,
+                    "House Animal": "Badger 🦡",
+                    "House Element": "Earth 🌍", 
+                    "House Ghost": "The Fat Friar",
+                    "Common Room": "Near the Hogwarts kitchens",
+                    "Head of House": "Professor Sprout",
+                    "Password": '<span class="italic text-yellow-600">No password – knock the right barrel</span>',
+                    "Quidditch Cup Wins": "Several, though less frequent than other houses"
+                },
+                
+                footerQuote: {
+                    text: "Do what is right, not what is easy.",
+                    author: "Helga Hufflepuff"
+                }
+            },
+            ravenclaw:{
+                name: "RAVENCLAW",
+                motto: "Wit beyond measure is man's greatest treasure",
+                colors: {
+                    primary: "#0e1a40",
+                    secondary: "#222f5b",
+                    accent: "#946b2d",
+                    accent2: "#5d5d5d"
+                },
+                gradient: "linear-gradient(135deg, #0e1a40 0%, #222f5b 25%, #946b2d 50%, #5d5d5d 75%, #0e1a40 100%)",
+                borderColor: "border-blue-800",
+                textColor: "text-blue-900",
+                houseTextColor: "text-blue-700",
+                mottoTextColor: "text-white",
+                accentTextColor: "text-blue-400",
+                
+                symbol: 'https://www.pngmart.com/files/12/Ravenclaw-House-PNG-Clipart.png',
+                values: [
+                    {
+                        icon: "🦅",
+                        name: "Intelligence",
+                        description: "Valuing knowledge and learning above all.",
+                        bgColor: "bg-blue-600"
+                    },
+                    {
+                        icon: "📚",
+                        name: "Wisdom",
+                        description: "Applying knowledge thoughtfully and fairly.",
+                        bgColor: "bg-indigo-600"
+                    },
+                    {
+                        icon: "💡",
+                        name: "Creativity",
+                        description: "Encouraging original ideas and innovation.",
+                        bgColor: "bg-yellow-500"
+                    },
+                    {
+                        icon: "🔍",
+                        name: "Curiosity",
+                        description: "A desire to explore, question, and understand the world.",
+                        bgColor: "bg-gray-600"
+                    }
+                ],
+                
+                founder: {
+                    name: "Rowena Ravenclaw",
+                    title: "Founded by Rowena Ravenclaw",
+                    history: [
+                        "Rowena valued wisdom, wit, and intellect, believing only the cleverest should enter her house.",
+                        "She designed the ever-changing floor plan of Hogwarts castle and her diadem was said to enhance the wisdom of its wearer."
+                    ],
+                    image: "https://i.pinimg.com/736x/ec/3f/7c/ec3f7c85eefcc2bb65b37bee33f6f084.jpg"
+                },
+                
+                sortingHatQuote: {
+                    text: "Or yet in wise old Ravenclaw, if you've a ready mind, where those of wit and learning, will always find their kind.",
+                    author: "The Sorting Hat",
+                    bgColor: "bg-blue-900"
+                },
+
+                notableMembers: [
+                    {
+                        name: "Luna Lovegood",
+                        title: "Quirky and Kind",
+                        image: "https://i.pinimg.com/736x/41/21/0b/41210b9527edbf2a9e7e1eef2b145c98.jpg",
+                        description: "Known for her eccentric personality and open-mindedness, Luna embodied Ravenclaw creativity.",
+                        link: "character.html?name=Luna",
+                    },
+                    {
+                        name: "Cho Chang",
+                        title: "Talented Seeker",
+                        image: "https://i.pinimg.com/736x/bf/f1/21/bff121a8a18372f4d6373ec8e8adac10.jpg",
+                        description: "A talented seeker of knowledge, Cho Chang was a Ravenclaw renowned for her wit and curiosity.",
+                        link: "character.html?name=Chang",
+                    },
+                    {
+                        name: "Filius Flitwick",
+                        title: "Charms Master",
+                        image: "https://i.pinimg.com/736x/a0/09/fa/a009faa1d58603541d62a8a7df444120.jpg",
+                        description: "Head of Ravenclaw House and renowned Charms professor.",
+                        link: "character.html?name=Flitwick",
+                    },
+                    {
+                        name: "Gilderoy Lockhart",
+                        title: "Famous Author and Celebrity",
+                        image: "https://i.pinimg.com/736x/ef/83/78/ef8378a4eee11900903191283854ecdb.jpg",
+                        description: "Though more famous for his vanity, Lockhart was a Ravenclaw known for his charm and wit.",
+                        link:"character.html?name=Gilderoy",
+                    }
+                    
+                ],
+                borderColor: "border-blue-800",
+                textColor: "text-blue-900",
+                accentTextColor: "text-blue-400",
+                gradient: "linear-gradient(135deg, #0e1a40 0%, #222f5b 25%, #5d5d5d 50%, #bdbdbd 75%, #0e1a40 100%)",
+                
+                details: {
+                    "House Colors": `<div class="flex space-x-2"><div class="w-6 h-6 bg-blue-800 rounded border"></div><div class="w-6 h-6 bg-yellow-700 rounded border"></div></div>`,
+                    "House Animal": "Eagle 🦅",
+                    "House Element": "Air 🌬",
+                    "House Ghost": "The Grey Lady",
+                    "Common Room": "Ravenclaw Tower",
+                    "Head of House": "Professor Flitwick",
+                    "Password": '<span class="italic text-blue-600">Answer a riddle</span>',
+                    "Quidditch Cup Wins": "Several notable victories"
+                },
+
+                footerQuote: {
+                    text: "Wit beyond measure is man's greatest treasure.",
+                    author: "Rowena Ravenclaw"
+                }
+            },
+        };
+
+        // Function to render the house page
+        function renderHousePage(data) {
+            // Set page title
+            document.getElementById('page-title').textContent = `${data.name} House - Hogwarts`;
+
+            // Set sparkle color for house name
+            let sparkleColor;
+            switch (data.name.toLowerCase()) {
+                case "gryffindor":
+                    sparkleColor = "rgba(255, 215, 0, 0.3)"; // gold
+                    break;
+                case "slytherin":
+                    sparkleColor = "rgba(0, 255, 128, 0.3)"; // green
+                    break;
+                case "hufflepuff":
+                    sparkleColor = "rgba(255, 255, 128, 0.3)"; // yellow
+                    break;
+                case "ravenclaw":
+                    sparkleColor = "rgba(128, 192, 255, 0.3)"; // blue
+                    break;
+                default:
+                    sparkleColor = "rgba(255, 215, 0, 0.3)";
+            }
+            // Remove previous sparkle style if exists
+            const prevSparkle = document.getElementById('sparkle-style');
+            if (prevSparkle) prevSparkle.remove();
+
+            // Add new sparkle style
+            const sparkleStyle = document.createElement('style');
+            sparkleStyle.id = 'sparkle-style';
+            sparkleStyle.innerHTML = `
+                .sparkle::before {
+                    background: linear-gradient(45deg, transparent 30%, ${sparkleColor} 50%, transparent 70%);
+                }
+            `;
+            document.head.appendChild(sparkleStyle);
+            
+            // Set header gradient
+            const header = document.getElementById('header');
+            const footer = document.getElementById('footer');
+            header.style.background = data.gradient;
+            footer.style.background = data.gradient;
+            
+            // Set house symbol
+            document.getElementById('house-symbol-img').src = data.symbol;
+            
+            // Set house name and motto
+            document.getElementById('house-name').textContent = data.name;
+            document.getElementById('house-name').className += ` ${data.houseTextColor}`;
+            document.getElementById('house-motto').textContent = `"${data.motto}"`;
+            document.getElementById('house-motto').className += ` ${data.mottoTextColor}`;
+            
+            // Set section titles with house colors
+            document.getElementById('values-title').className += ` ${data.textColor}`;
+            document.getElementById('details-title').className += ` ${data.textColor}`;
+            
+            // Render values
+            const valuesGrid = document.getElementById('values-grid');
+            const halfLength = Math.ceil(data.values.length / 2);
+            const firstHalf = data.values.slice(0, halfLength);
+            const secondHalf = data.values.slice(halfLength);
+
+            valuesGrid.innerHTML = `
+                <div class="space-y-6">
+                    ${firstHalf.map(value => `
+                        <div class="flex items-start space-x-4 border-l-4 ${data.borderColor} pl-4">
+                            <div class="w-8 h-8 ${value.bgColor} rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-white font-bold">${value.icon}</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-2 ${data.textColor}">${value.name}</h3>
+                                <p class="text-gray-700">${value.description}</p>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="space-y-6">
+                    ${secondHalf.map(value => `
+                        <div class="flex items-start space-x-4 border-l-4 ${data.borderColor} pl-4">
+                            <div class="w-8 h-8 ${value.bgColor} rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-white font-bold">${value.icon}</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-2 ${data.textColor}">${value.name}</h3>
+                                <p class="text-gray-700">${value.description}</p>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            
+
+            // Set history section
+            const historySection = document.getElementById('history-section');
+            historySection.className = `bg-gray-800 rounded-lg p-8 md:p-12 border-2 ${data.borderColor}`;
+            document.getElementById('founder-title').textContent = data.founder.title;
+            document.getElementById('founder-title').className = `text-2xl font-bold mb-4 ${data.accentTextColor}`;
+
+            
+            const historyContent = document.getElementById('history-content');
+            historyContent.innerHTML = data.founder.history.map(paragraph => 
+                `<p class="text-gray-300 mb-4 leading-relaxed">${paragraph}</p>`
+            ).join('');
+            
+            document.getElementById('founder-image').src = data.founder.image;
+            
+            // Set sorting hat quote
+            const sortingQuote = document.getElementById('sorting-hat-quote');
+            sortingQuote.className = `p-4 rounded-lg mt-4 ${data.sortingHatQuote.bgColor}`;
+            sortingQuote.innerHTML = `
+                <p class="italic text-center ${data.accentTextColor}">"${data.sortingHatQuote.text}"</p>
+                <p class="text-right text-sm text-gray-400 mt-2">- ${data.sortingHatQuote.author}</p>
+            `;
+            
+            // Set history section border
+            document.getElementById('history-section').className += ` ${data.borderColor}`;
+            
+           // Render notable members
+            const notableMembers = document.getElementById('notable-members');
+            notableMembers.innerHTML = data.notableMembers.map(member => `
+                <a class="p-10 rounded-lg border-2 ${data.borderColor} hover-card bg-gradient-to-b from-black/30 to-black/60" href="${member.link}">
+                    <img class="w-full rounded-lg mb-4" src="${member.image}" alt="${member.name}">
+                    <div class="info">
+                        <h3 class="text-xl font-bold mb-2 ${data.textColor}">${member.name}</h3>
+                        <h4 class="text-md font-semibold mb-2 ${data.accentTextColor}">${member.title}</h4>
+                        <p class="text-sm text-gray-200">${member.description}</p>
+                    </div>
+                </a>
+            `).join('');
+            
+            // Render house details
+            const houseDetails = document.getElementById('house-details');
+            const detailsEntries = Object.entries(data.details);
+            const halfDetailsLength = Math.ceil(detailsEntries.length / 2);
+            const firstHalfDetails = detailsEntries.slice(0, halfDetailsLength);
+            const secondHalfDetails = detailsEntries.slice(halfDetailsLength);
+            
+            houseDetails.innerHTML = `
+                <div class="space-y-4">
+                    ${firstHalfDetails.map(([key, value]) => `
+                        <div class="flex justify-between items-center border-b border-gray-400 pb-2">
+                            <span class="font-semibold">${key}:</span>
+                            <span>${value}</span>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="space-y-4">
+                    ${secondHalfDetails.map(([key, value]) => `
+                        <div class="flex justify-between items-center border-b border-gray-400 pb-2">
+                            <span class="font-semibold">${key}:</span>
+                            <span>${value}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            // Set footer quote
+            document.getElementById('footer-quote').textContent = `"${data.footerQuote.text}"`;
+            document.getElementById('footer-quote').className = `italic text-center ${data.mottoTextColor}`;
+            document.getElementById('footer-author').textContent = `- ${data.footerQuote.author}`;
+            document.getElementById('footer-author').className+= ` ${data.mottoTextColor}`;
+        }
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get query parameter (?name=gryffindor)
+            const params = new URLSearchParams(window.location.search);
+            const houseKey = params.get("name");
+
+            if (houseData[houseKey]) {
+                renderHousePage(houseData[houseKey]);
+            } else {
+                document.getElementById("house-name").innerText = "House not found";
+                document.getElementById("house-motto").innerText = "";
+            }
+            
+            
+            // Add scroll-triggered animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            // Create IntersectionObserver
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all fade-in elements
+            document.querySelectorAll('.fade-in').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                observer.observe(el);
+            });
+
+            // Add interactive hover effects to notable members cards
+            setTimeout(() => {
+                document.querySelectorAll('.hover-card').forEach(card => {
+                    card.addEventListener('mouseenter', () => {
+                        card.style.transform = 'translateY(-5px)';
+                        card.style.transition = 'transform 0.3s ease';
+                    });
+                    
+                    card.addEventListener('mouseleave', () => {
+                        card.style.transform = 'translateY(0)';
+                    });
+                });
+            }, 100);
+        });
+
+        
+
+    </script>
+</html>

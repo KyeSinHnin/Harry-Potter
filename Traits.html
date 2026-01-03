@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hogwarts House Personality Results</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_back" />
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+        .house-gradient {
+            transition: all 0.5s ease;
+        }
+
+        .magical-glow {
+            box-shadow: 0 0 20px rgba(238, 186, 48, 0.3);
+        }
+
+        .trait-card {
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .trait-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .floating-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .sparkle {
+            animation: sparkle 2s linear infinite;
+        }
+
+        @keyframes sparkle {
+
+            0%,
+            100% {
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+        .magic-button{
+            color: white;
+            padding: 10px;
+            font-size: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-width: 50px;
+        }
+        .magic-button:hover{
+            box-shadow: 0 0 20px white;
+            border: none;
+            padding: 10px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cinzel', serif;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen font-serif">
+     <div class="stars" id="stars"></div>
+
+
+    <div id="main-content" class="house-gradient">
+        <!-- Header Section -->
+        <div class="container mx-auto px-6 py-12">
+            <a href="index.php" class="magic-button"><span class="material-symbols-outlined">arrow_back</span></a>
+            <div class="text-center mb-16">
+                <!-- House Crest SVG -->
+                <div class="floating-animation mb-8">
+                    <div id="house-crest" class="w-32 h-32 mx-auto magical-glow"></div>
+                </div>
+
+                <h1 id="house-name" class="text-6xl font-bold text-white mb-4 font-display"
+                    style="font-family: 'Cinzel', serif; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+                </h1>
+                <p id="house-motto" class="text-2xl text-yellow-200 font-semibold mb-2"></p>
+                <p id="house-description" class="text-lg text-yellow-100 max-w-2xl mx-auto"></p>
+            </div>
+
+            <!-- Main Traits Grid -->
+            <div id="traits-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+            </div>
+
+            <!-- Result Announcement -->
+            <div class="bg-white bg-opacity-95 rounded-2xl p-10 mb-12 magical-glow text-center">
+                <div class="text-6xl mb-6">🎉</div>
+                <h2 class="text-5xl font-bold mb-4" style="font-family: 'Cinzel', serif;" id="congratulations-title">
+                    Congratulations!
+                </h2>
+                <p class="text-2xl text-gray-700 mb-6">
+                    You have been sorted into <span id="result-house-name" class="font-bold"></span>
+                </p>
+                <div id="house-badge" class="text-white px-8 py-4 rounded-full inline-block text-xl font-semibold">
+                </div>
+            </div>
+
+            <!-- Your Personality Profile -->
+            <div class="bg-white bg-opacity-95 rounded-2xl p-10 mb-12 magical-glow">
+                <h2 class="text-4xl font-bold text-center mb-8" style="font-family: 'Cinzel', serif;"
+                    id="profile-title">
+                </h2>
+                <div class="max-w-4xl mx-auto">
+                    <div class="grid md:grid-cols-2 gap-8 mb-8">
+                        <div id="strengths-section" class="p-6 rounded-xl">
+                            <h3 class="text-xl font-bold mb-3">🌟 Your Strengths</h3>
+                            <ul id="strengths-list" class="space-y-2 text-gray-700">
+                            </ul>
+                        </div>
+                        <div id="motivations-section" class="p-6 rounded-xl">
+                            <h3 class="text-xl font-bold mb-3">⚡ Your Motivations</h3>
+                            <ul id="motivations-list" class="space-y-2 text-gray-700">
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="text-center bg-gradient-to-r p-6 rounded-xl" id="quote-section">
+                        <p id="sorting-quote" class="text-lg text-gray-700 italic"></p>
+                        <p class="text-sm text-gray-600 mt-2">- The Sorting Hat</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- House Values -->
+            <div class="text-center">
+                <div id="house-values" class="bg-opacity-90 rounded-2xl p-8 text-white">
+                    <h2 class="text-3xl font-bold mb-6" style="font-family: 'Cinzel', serif;" id="values-title"></h2>
+                    <p id="values-description" class="text-xl leading-relaxed max-w-4xl mx-auto"></p>
+                    <div id="core-values" class="mt-8 flex justify-center space-x-8 text-yellow-300">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const housesData = {
+            gryffindor: {
+                name: "GRYFFINDOR",
+                motto: "Where dwell the brave at heart",
+                description: "Discover the noble personality traits that define the courageous lions of Gryffindor House",
+                gradient: "linear-gradient(135deg, #740001 0%, #ae0001 50%, #eeba30 100%)",
+                primaryColor: "#740001",
+                secondaryColor: "#eeba30",
+                textColor: "text-red-800",
+                bgColor: "bg-red-800",
+                lightBg: "bg-red-50",
+                image: "https://1000logos.net/wp-content/uploads/2021/11/Gryffindor-Logo.png",
+                badge: "🦁 THE HOUSE OF THE BRAVE 🦁",
+                traits: [
+                    { icon: "🦁", name: "Courage", description: "Gryffindors face danger head-on, standing up for what's right even when it's difficult or scary. They don't back down from challenges." },
+                    { icon: "⚔️", name: "Bravery", description: "True bravery isn't the absence of fear, but acting despite it. Gryffindors show remarkable valor in the face of adversity." },
+                    { icon: "🔥", name: "Determination", description: "Once a Gryffindor sets their mind to something, they pursue it with unwavering resolve and fierce dedication." },
+                    { icon: "🛡️", name: "Chivalry", description: "Gryffindors embody honor, courtesy, and protection of others, especially those who cannot protect themselves." },
+                    { icon: "⚡", name: "Daring", description: "Bold and adventurous, Gryffindors are willing to take risks and venture into the unknown for the greater good." },
+                    { icon: "💪", name: "Nerve", description: "Gryffindors possess the mental strength and confidence to face difficult situations with composure and boldness." }
+                ],
+                strengths: [
+                    "Natural leader in challenging situations",
+                    "Stands up for others without hesitation",
+                    "Faces fears with determination",
+                    "Inspires others through your actions",
+                    "Values justice and fairness above all"
+                ],
+                motivations: [
+                    "Protecting those who can't protect themselves",
+                    "Fighting for what you believe is right",
+                    "Proving that good can triumph over evil",
+                    "Being remembered for your noble deeds",
+                    "Making a positive difference in the world"
+                ],
+                quote: "You might belong in Gryffindor, where dwell the brave at heart. Their daring, nerve, and chivalry set Gryffindors apart.",
+                valuesTitle: "The Gryffindor Way",
+                valuesDescription: "It takes a great deal of bravery to stand up to our enemies, but just as much to stand up to our friends. Gryffindors understand that true courage comes from doing what's right, not what's easy.",
+                coreValues: [
+                    { icon: "🏆", name: "Honor" },
+                    { icon: "❤️", name: "Loyalty" },
+                    { icon: "⭐", name: "Justice" }
+                ]
+            },
+            slytherin: {
+                name: "SLYTHERIN",
+                motto: "Slytherin will help you on your way to greatness",
+                description: "Embrace the ambitious and cunning nature that defines the resourceful serpents of Slytherin House",
+                gradient: "linear-gradient(135deg, #0d4f3c 0%, #1a5d1a 50%, #c0c0c0 100%)",
+                primaryColor: "#0d4f3c",
+                secondaryColor: "#c0c0c0",
+                textColor: "text-green-800",
+                bgColor: "bg-green-800",
+                lightBg: "bg-green-50",
+                image: "https://logos-world.net/wp-content/uploads/2022/02/Slytherin-Symbol.png",
+                badge: "🐍 THE HOUSE OF THE AMBITIOUS 🐍",
+                traits: [
+                    { icon: "🐍", name: "Ambition", description: "Slytherins have clear goals and the drive to achieve them, never settling for mediocrity when greatness is within reach." },
+                    { icon: "🧠", name: "Cunning", description: "Strategic thinking and clever problem-solving are hallmarks of Slytherin house, finding creative solutions others miss." },
+                    { icon: "👑", name: "Leadership", description: "Natural-born leaders who inspire others through their vision and determination to succeed against all odds." },
+                    { icon: "🎯", name: "Resourcefulness", description: "Slytherins make the most of any situation, turning challenges into opportunities with remarkable ingenuity." },
+                    { icon: "🔮", name: "Determination", description: "Once a Slytherin decides on a path, they pursue it with unwavering focus and strategic precision." },
+                    { icon: "⚡", name: "Self-Preservation", description: "Smart enough to know when to fight and when to strategize, Slytherins value wisdom over reckless bravery." }
+                ],
+                strengths: [
+                    "Excellent at strategic planning and execution",
+                    "Natural ability to influence and persuade others",
+                    "Thrives under pressure and competition",
+                    "Loyal to those who earn your trust",
+                    "Ambitious drive to achieve your goals"
+                ],
+                motivations: [
+                    "Achieving positions of power and influence",
+                    "Proving your worth through accomplishments",
+                    "Building a lasting legacy of success",
+                    "Protecting and advancing your inner circle",
+                    "Mastering skills that set you apart from others"
+                ],
+                quote: "Or perhaps in Slytherin, you'll make your real friends. Those cunning folk use any means to achieve their ends.",
+                valuesTitle: "The Slytherin Way",
+                valuesDescription: "Greatness inspires envy, envy engenders spite, spite spawns lies. Slytherins understand that success requires both ambition and the wisdom to navigate complex social dynamics.",
+                coreValues: [
+                    { icon: "👑", name: "Ambition" },
+                    { icon: "🧠", name: "Cunning" },
+                    { icon: "🏆", name: "Excellence" }
+                ]
+            },
+            ravenclaw: {
+                name: "RAVENCLAW",
+                motto: "Wit beyond measure is man's greatest treasure",
+                description: "Celebrate the wisdom and creativity that defines the intelligent eagles of Ravenclaw House",
+                gradient: "linear-gradient(135deg, #0e1a40 0%, #2563eb 50%, #fbbf24 100%)",
+                primaryColor: "#0e1a40",
+                secondaryColor: "#fbbf24",
+                textColor: "text-blue-800",
+                bgColor: "bg-blue-800",
+                lightBg: "bg-blue-50",
+                image: "https://i.ibb.co/r295JTZV/7df5bc17-34ae-411a-b340-9a8302f1ffc9.png",
+                badge: "🦅 THE HOUSE OF THE WISE 🦅",
+                traits: [
+                    { icon: "🦅", name: "Intelligence", description: "Ravenclaws possess sharp minds and love learning, always seeking to expand their knowledge and understanding of the world." },
+                    { icon: "📚", name: "Wisdom", description: "Beyond mere intelligence, Ravenclaws apply their knowledge thoughtfully, making decisions based on careful consideration." },
+                    { icon: "🎨", name: "Creativity", description: "Original thinkers who approach problems from unique angles, Ravenclaws excel at innovation and artistic expression." },
+                    { icon: "🔍", name: "Curiosity", description: "An insatiable desire to understand how things work drives Ravenclaws to explore, question, and discover." },
+                    { icon: "💡", name: "Wit", description: "Quick thinking and clever humor characterize Ravenclaws, who can find the perfect word or solution in any situation." },
+                    { icon: "🌟", name: "Individuality", description: "Ravenclaws value being true to themselves, often marching to the beat of their own drum with confidence." }
+                ],
+                strengths: [
+                    "Exceptional problem-solving abilities",
+                    "Deep appreciation for learning and knowledge",
+                    "Creative approach to challenges",
+                    "Independent thinking and originality",
+                    "Ability to see patterns others miss"
+                ],
+                motivations: [
+                    "Pursuing knowledge for its own sake",
+                    "Creating something beautiful or meaningful",
+                    "Solving complex puzzles and mysteries",
+                    "Understanding the deeper truths of existence",
+                    "Sharing wisdom and insights with others"
+                ],
+                quote: "Or yet in wise old Ravenclaw, if you've a ready mind, where those of wit and learning will always find their kind.",
+                valuesTitle: "The Ravenclaw Way",
+                valuesDescription: "The mind is not a vessel to be filled, but a fire to be kindled. Ravenclaws understand that true wisdom comes from questioning everything and never stopping the pursuit of knowledge.",
+                coreValues: [
+                    { icon: "📖", name: "Learning" },
+                    { icon: "💡", name: "Wisdom" },
+                    { icon: "🎨", name: "Creativity" }
+                ]
+            },
+            hufflepuff: {
+                name: "HUFFLEPUFF",
+                motto: "Those patient Hufflepuffs are true and unafraid of toil",
+                description: "Embrace the loyalty and dedication that defines the hardworking badgers of Hufflepuff House",
+                gradient: "linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #1f2937 100%)",
+                primaryColor: "#f59e0b",
+                secondaryColor: "#1f2937",
+                textColor: "text-yellow-800",
+                bgColor: "bg-yellow-600",
+                lightBg: "bg-yellow-50",
+                image: "https://contentful.harrypotter.com/usf1vwtuqyxm/6sANCCupOlmaeD1XcWhaD/b5250d0f73e04bc8679d3c9f1b36f85e/hufflepuff-logo-small-transparent.png",
+                badge: "🦡 THE HOUSE OF THE LOYAL 🦡",
+                traits: [
+                    { icon: "🦡", name: "Loyalty", description: "Hufflepuffs are steadfast friends who stand by those they care about through thick and thin, never abandoning their commitments." },
+                    { icon: "💪", name: "Hard Work", description: "Dedicated and persistent, Hufflepuffs believe that effort and determination can overcome any obstacle or challenge." },
+                    { icon: "🤝", name: "Fair Play", description: "Justice and equality matter deeply to Hufflepuffs, who treat everyone with respect regardless of their background." },
+                    { icon: "💛", name: "Kindness", description: "Genuine compassion and empathy drive Hufflepuffs to help others and create inclusive, welcoming environments." },
+                    { icon: "🌱", name: "Patience", description: "Hufflepuffs understand that good things take time and are willing to work steadily toward their goals without rushing." },
+                    { icon: "🛡️", name: "Dedication", description: "Once committed to a cause or person, Hufflepuffs give their all, showing remarkable persistence and reliability." }
+                ],
+                strengths: [
+                    "Exceptional teamwork and collaboration skills",
+                    "Reliable and trustworthy in all situations",
+                    "Natural ability to bring out the best in others",
+                    "Strong moral compass and ethical standards",
+                    "Persistent work ethic that achieves results"
+                ],
+                motivations: [
+                    "Creating harmony and bringing people together",
+                    "Helping others reach their full potential",
+                    "Building lasting, meaningful relationships",
+                    "Working toward a more just and fair world",
+                    "Achieving goals through honest effort and dedication"
+                ],
+                quote: "You might belong in Hufflepuff, where they are just and loyal. Those patient Hufflepuffs are true and unafraid of toil.",
+                valuesTitle: "The Hufflepuff Way",
+                valuesDescription: "What the world needs is more kindness and less judgment. Hufflepuffs understand that true strength comes from lifting others up and that everyone deserves respect and compassion.",
+                coreValues: [
+                    { icon: "💛", name: "Kindness" },
+                    { icon: "🤝", name: "Fairness" },
+                    { icon: "💪", name: "Dedication" }
+                ]
+            }
+        };
+
+        function showHouse(houseName) {
+            const house = housesData[houseName];
+
+            // Update background gradient
+            document.getElementById('main-content').style.background = house.gradient;
+
+            // Update header
+            document.getElementById('house-name').textContent = house.name;
+            document.getElementById('house-motto').textContent = house.motto;
+            document.getElementById('house-description').textContent = house.description;
+            document.getElementById('house-crest').innerHTML =
+                `<img src="${house.image}" alt="${house.name} Crest" class="w-48 h-32 object-cover">`;
+
+
+            // Update traits grid
+            const traitsGrid = document.getElementById('traits-grid');
+            traitsGrid.innerHTML = '';
+            house.traits.forEach(trait => {
+                traitsGrid.innerHTML += `
+                    <div class="trait-card rounded-xl p-8 text-center">
+                        <div class="text-5xl mb-4">${trait.icon}</div>
+                        <h3 class="text-2xl font-bold ${house.textColor} mb-4" style="font-family: 'Cinzel', serif;">${trait.name}</h3>
+                        <p class="text-gray-700 leading-relaxed">${trait.description}</p>
+                    </div>
+                `;
+            });
+
+            // Update result section
+            document.getElementById('congratulations-title').className = `text-5xl font-bold mb-4 ${house.textColor}`;
+            document.getElementById('result-house-name').textContent = house.name;
+            document.getElementById('result-house-name').className = `${house.textColor} font-bold`;
+            document.getElementById('house-badge').textContent = house.badge;
+            document.getElementById('house-badge').className = `${house.bgColor} text-white px-8 py-4 rounded-full inline-block text-xl font-semibold`;
+
+            // Update personality profile
+            document.getElementById('profile-title').textContent = `Your ${house.name.charAt(0) + house.name.slice(1).toLowerCase()} Personality Profile`;
+            document.getElementById('profile-title').className = `text-4xl font-bold text-center ${house.textColor} mb-8`;
+
+            // Update strengths
+            document.getElementById('strengths-section').className = `${house.lightBg} p-6 rounded-xl`;
+            document.getElementById('strengths-section').querySelector('h3').className = `text-xl font-bold ${house.textColor} mb-3`;
+            const strengthsList = document.getElementById('strengths-list');
+            strengthsList.innerHTML = '';
+            house.strengths.forEach(strength => {
+                strengthsList.innerHTML += `<li>• ${strength}</li>`;
+            });
+
+            // Update motivations
+            document.getElementById('motivations-section').className = `bg-yellow-50 p-6 rounded-xl`;
+            document.getElementById('motivations-section').querySelector('h3').className = `text-xl font-bold ${house.textColor} mb-3`;
+            const motivationsList = document.getElementById('motivations-list');
+            motivationsList.innerHTML = '';
+            house.motivations.forEach(motivation => {
+                motivationsList.innerHTML += `<li>• ${motivation}</li>`;
+            });
+
+            // Update quote section
+            const quoteSection = document.getElementById('quote-section');
+            if (houseName === 'gryffindor') {
+                quoteSection.className = 'text-center bg-gradient-to-r from-red-100 to-yellow-100 p-6 rounded-xl';
+            } else if (houseName === 'slytherin') {
+                quoteSection.className = 'text-center bg-gradient-to-r from-green-100 to-gray-100 p-6 rounded-xl';
+            } else if (houseName === 'ravenclaw') {
+                quoteSection.className = 'text-center bg-gradient-to-r from-blue-100 to-yellow-100 p-6 rounded-xl';
+            } else {
+                quoteSection.className = 'text-center bg-gradient-to-r from-yellow-100 to-gray-100 p-6 rounded-xl';
+            }
+            document.getElementById('sorting-quote').textContent = house.quote;
+
+            // Update house values
+            document.getElementById('house-values').className = `${house.bgColor} bg-opacity-90 rounded-2xl p-8 text-white`;
+            document.getElementById('values-title').textContent = house.valuesTitle;
+            document.getElementById('values-description').textContent = house.valuesDescription;
+
+            // Update core values
+            const coreValues = document.getElementById('core-values');
+            coreValues.innerHTML = '';
+            house.coreValues.forEach(value => {
+                coreValues.innerHTML += `
+                    <div class="text-center">
+                        <div class="text-3xl mb-2">${value.icon}</div>
+                        <p class="font-semibold">${value.name}</p>
+                    </div>
+                `;
+            });
+
+
+        }
+
+
+        // Initialize with house from URL or default to Gryffindor
+        window.onload = function () {
+            const params = new URLSearchParams(window.location.search);
+            const house = params.get("house");
+            showHouse(house.toLowerCase());
+        };
+        // Create twinkling stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        createStars();
+    </script>
+</body>
+
+</html>
